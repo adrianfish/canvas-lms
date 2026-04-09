@@ -87,6 +87,11 @@ Rails.application.configure do
     config.hosts << host
   end
 
+  Rails.application.config.session_store :cookie_store,
+    key: '_normandy_session',
+    secure: true,
+    same_site: :none
+
   # eval <env>-local.rb if it exists
   Dir[File.dirname(__FILE__) + "/" + File.basename(__FILE__, ".rb") + "-*.rb"].each { |localfile| eval(File.new(localfile).read, nil, localfile, 1) } # rubocop:disable Security/Eval
 end

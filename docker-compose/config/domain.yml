@@ -5,4 +5,6 @@ test:
   domain: localhost
 
 development:
+  #´domain: "adrian-canvas.ngrok.app"
   domain: "canvas.docker"
+  ssl: true
